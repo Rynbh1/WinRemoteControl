@@ -1,0 +1,46 @@
+# ==========================================================================
+# Données personnelles et secrets — ne doivent jamais partir sur GitHub.
+#
+# Ces fichiers sont créés au premier démarrage et vivent à côté du serveur.
+# Ils contiennent le code de couplage, les jetons de session des appareils,
+# l'historique de recherche et la clé privée du certificat : publier l'un
+# d'eux donnerait à n'importe qui l'accès au PC.
+# ==========================================================================
+backend/auth_config.json
+backend/sessions.json
+backend/search_history.json
+backend/launch_history.json
+backend/macros.json
+backend/window_backup.json
+backend/deezer_shortcuts_backup.json
+backend/discord_shortcuts_backup.json
+backend/debug.txt
+backend/error_log.txt
+backend/connexion-qr.png
+backend/winremote-cert.pem
+backend/winremote-key.pem
+
+# Interface compilée : régénérée par « npm run build », inutile de la versionner.
+backend/static/
+
+# ==========================================================================
+# Artefacts de construction
+# ==========================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+node_modules/
+frontend/dist/
+.vite/
+
+# ==========================================================================
+# Environnements de développement
+# ==========================================================================
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

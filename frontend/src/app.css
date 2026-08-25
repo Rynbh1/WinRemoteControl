@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Monokai Pro — filtre Spectrum
+
+   Les valeurs sont celles du thème, reprises telles quelles. Le principe l'est
+   aussi : dans un éditeur, la couleur est *sémantique*. Une chaîne n'a pas la
+   teinte d'un mot-clé, et on lit la structure avant le texte.
+
+   D'où la mécanique centrale de ce fichier : `--accent` n'est pas une couleur
+   fixe mais celle de la section courante, posée par App.svelte sur la coquille.
+   Tous les composants s'y réfèrent déjà, donc chacun prend la couleur de sa
+   section sans une ligne de code supplémentaire.
+
+   Thème sombre uniquement, et c'est un choix : Monokai n'a pas de variante
+   claire, et l'application s'ouvre le soir sur un téléphone. Chaque fond et
+   chaque couleur sont donc peints explicitement, sans dépendre de l'hôte.
+   ========================================================================== */
+
+/* Polices servies depuis le PC. Les charger chez Google ferait attendre deux
+   allers-retours vers Internet avant le premier affichage, sur une application
+   qui ne sert que le réseau local. */
+@font-face {
+    font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400;
+    font-display: swap; src: url("/fonts/plex-400-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500;
+    font-display: swap; src: url("/fonts/plex-500-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600;
+    font-display: swap; src: url("/fonts/plex-600-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700;
+    font-display: swap; src: url("/fonts/plex-700-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+    font-display: swap; src: url("/fonts/jb-400-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 500;
+    font-display: swap; src: url("/fonts/jb-500-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+    font-display: swap; src: url("/fonts/jb-700-latin.woff2") format("woff2");
+}
+
+:root {
+    /* --- gris de l'éditeur ------------------------------------------------ */
+    --bg:          #222222;   /* zone d'édition */
+    --bg-elev:     #191919;   /* panneau, barre latérale */
+    --bg-elev-2:   #2d2c2d;   /* surface au-dessus du panneau */
+    --bg-press:    #363537;   /* état enfoncé */
+    --line:        #363537;
+    --line-soft:   #2b2a2c;
+
+    --text:        #f7f1ff;
+    --text-dim:    #8b888f;
+    --text-faint:  #69676c;
+
+    /* --- les six accents du thème ---------------------------------------- */
+    --pink:        #fc618d;
+    --orange:      #fd9353;
+    --yellow:      #fce566;
+    --green:       #7bd88f;
+    --cyan:        #5ad4e6;
+    --purple:      #948ae3;
+
+    /* Accent de la section courante. La valeur par défaut sert au tout premier
+       rendu, avant que la route ne soit connue. */
+    --accent:      #8b888f;
+    --accent-soft: rgba(139, 136, 143, 0.13);
+    --accent-line: rgba(139, 136, 143, 0.42);
+
+    /* La musique garde sa couleur partout : le lecteur reste visible quelle que
+       soit la section, il ne doit pas changer de teinte en naviguant. */
+    --music:       #fc618d;
+    --music-soft:  rgba(252, 97, 141, 0.14);
+
+    /* Couleurs de sens, indépendantes de l'accent de section. */
+    --ok:          #7bd88f;
+    --warn:        #fce566;
+    --danger:      #fc618d;
+    --danger-soft: rgba(252, 97, 141, 0.13);
+
+    /* Angles d'éditeur : francs, jamais de pastilles. */
+    --r-sm: 3px;
+    --r:    4px;
+    --r-lg: 5px;
+
+    --safe-top:    env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left:   env(safe-area-inset-left, 0px);
+    --safe-right:  env(safe-area-inset-right, 0px);
+
+    --header-h: 42px;
+    --player-h: 52px;
+
+    /* Place occupée en bas par le mini-lecteur, mesurée par App.svelte. Les
+       feuilles ancrées en bas s'y appuient : sans elle, leurs boutons passaient
+       derrière le lecteur et devenaient inatteignables. */
+    --player-space: 0px;
+
+    --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    color-scheme: dark;
+}
+
+/* Accents par section. Posés sur la coquille, donc hérités par tout le contenu.
+   Le pavé et le clavier n'en ont volontairement pas : ce sont des outils, pas
+   des contenus, et une couleur y serait décorative. */
+[data-tone="music"]   { --accent: var(--pink);   --accent-soft: rgba(252, 97, 141, 0.14); --accent-line: rgba(252, 97, 141, 0.45); }
+[data-tone="screen"]  { --accent: var(--cyan);   --accent-soft: rgba(90, 212, 230, 0.13); --accent-line: rgba(90, 212, 230, 0.42); }
+[data-tone="apps"]    { --accent: var(--green);  --accent-soft: rgba(123, 216, 143, 0.13); --accent-line: rgba(123, 216, 143, 0.42); }
+[data-tone="files"]   { --accent: var(--yellow); --accent-soft: rgba(252, 229, 102, 0.12); --accent-line: rgba(252, 229, 102, 0.40); }
+[data-tone="system"]  { --accent: var(--orange); --accent-soft: rgba(253, 147, 83, 0.13); --accent-line: rgba(253, 147, 83, 0.42); }
+[data-tone="discord"] { --accent: var(--purple); --accent-soft: rgba(148, 138, 227, 0.14); --accent-line: rgba(148, 138, 227, 0.45); }
+[data-tone="home"]    { --accent: var(--green);  --accent-soft: rgba(123, 216, 143, 0.13); --accent-line: rgba(123, 216, 143, 0.42); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    /* 100dvh, pas 100vh : sur iOS Safari, 100vh vaut la hauteur *barre d'outils
+       masquée*. Avec overflow:hidden, le bas de l'application restait donc
+       définitivement caché derrière la barre. */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#app { height: 100%; }
+
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button { background: none; border: none; cursor: pointer; }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible,
+[role="slider"]:focus-visible, [role="application"]:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
+}
+
+input, textarea {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    color: var(--text);
+    outline: none;
+    width: 100%;
+}
+input:focus, textarea:focus { border-color: var(--accent-line); }
+
+/* iOS zoome sur tout champ dont le texte fait moins de 16 px : on force la taille
+   plutôt que de désactiver le zoom, qui gênerait l'accessibilité. */
+input, textarea, select { font-size: 16px; }
+
+/* Tout ce qui est donnée, libellé ou état parle la voix de l'éditeur. */
+.mono, .k {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Libellé de section : petites capitales espacées, comme un commentaire de code. */
+.k {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
